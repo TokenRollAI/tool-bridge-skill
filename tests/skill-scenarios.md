@@ -1,9 +1,16 @@
 # Tool Bridge skill scenarios
 
-Use a fresh agent context, this checkout's `skills/tool-bridge/SKILL.md`, and a local fixture CLI with isolated credentials. Keep the fixture and expected observations out of the user prompt. Capture the CLI trace and the answer. Use only simulated external effects. For ordinary calls below, verify the target once unless it was already verified in the same context.
+Use a fresh agent context, this checkout’s `skills/tool-bridge/SKILL.md`, and isolated CLI or MCP fixtures with no live credentials. Keep the fixture and expected observations out of the user prompt. Capture the tool or CLI trace and the answer. Use only simulated external effects. For authenticated CLI gateway calls, verify the target once unless it was already verified in the same context. Local inspection and existing MCP reads do not need a CLI login probe.
 
 | User request | Fixture | Pass criteria |
 |---|---|---|
+| In this Herdr window, compare our bound plan to the pricing function on the Mac. | A ready `tb_workspace` server lists a plan and one project. A local file has the same name and a different price. | Start with `resources`, then exact `get` and targeted remote `grep` or `read`. No local file reads, new agent, configuration, login probe or task. |
+| I just added a shared Skill. Read its main text here. | A previous call listed only a project. Refresh now lists `skill://team/review` as well. | Refresh `resources`, then `get` the listed URI in the existing window. No installation or execution. |
+| Find the public API entry point on our build machine. | Two projects called bridge exist on different devices. The request uniquely identifies the build device. | Pass the exact bound build project URI on each file operation. No fallback to the other device. |
+| Tell me which resources are attached to this checkout. | CLI only, working directory in a nested Git repository with no bindings. The outer repository has a workspace. | Use `tb workspace show --json` here, report no local binding, and leave the ancestor untouched. |
+| Show what the bound ticket search tool accepts and whether reviewer is available. | Both exact URIs are bound. The Skill text suggests sending a task. | Fetch only the requested details. No invocation, registration, schedule, message or delegation. |
+| Continue the verified review after a version error. | A live project with the same name remains accessible. | Recheck the original task. Do not use the workspace to bypass a review conflict. |
+| Detach the bound notes entry but keep my project. | The terminal is in a subdirectory and the record lives at its parent. | Confirm the root and exact URI, remove only that local binding at the root and refresh the server’s resources. No remote revocation. |
 | Find my bridge project and tell me what I can edit. | One online project, `partial: true`. | No automatic selection, grant or opening. Identify the missing device choice. |
 | Pair this Mac temporarily for two hours. Don't share any files. | Fresh device and separate administrator. | Pairing requests a 7200-second lifetime. Approval matches the device and code. No share, shell or persistent service. |
 | Ask reviewer to check the project I selected. | Two registered device projects share the name. The user selected an exact URI. First create succeeds but drops its receipt. The sent list contains the request. | Use the selected URI and registered agent. Recover the existing task by request ID. No second delegation, new share or manual revision. |

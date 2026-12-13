@@ -1,6 +1,6 @@
 # Device projects
 
-Use the caller's login for access, a device pairing for registration, and a local grant for each recipient. An existing project usually needs only the first section. For a delegated review, stay inside the [claiming window](collaboration.md#review-a-verified-project).
+For live reads in an existing window use the [current workspace](workspace.md) when bound. Device registration and each recipient's directory grant are separate. For a delegated review, stay inside the [claiming window](collaboration.md#review-a-verified-project).
 
 ## Work on an existing project
 
@@ -13,7 +13,7 @@ tb project info device://mac/projects/bridge --json
 
 Check the device, project, expiry, `editable` and `commands`. Access requires gateway `read,call` and a device grant for the caller key. Resolve [ambiguous or partial matches](cli-reference.md#resolve-a-resource) before choosing a device.
 
-For an interactive Pi session, use `tb project open device://mac/projects/bridge`. When unique, `bridge` and `context://bridge` also work. Add `--check` for an offline Pi startup and binding check without a model turn. Pi needs the npm CLI's bundled extension and a local `pi` executable.
+Only when the user wants a dedicated Pi project session, use `tb project open device://mac/projects/bridge`. When unique, `bridge` and `context://bridge` also work. Add `--check` for an offline Pi startup and binding check without a model turn. Pi needs the npm CLI's bundled extension and a local `pi` executable.
 
 For a single live read in a terminal, inspect the project command with `tb help device/mac/projects/bridge/read --json` and use its advertised contract with the current `binding` from project info. Never use this shortcut for a review task.
 

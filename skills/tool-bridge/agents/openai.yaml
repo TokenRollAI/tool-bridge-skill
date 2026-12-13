@@ -1,4 +1,4 @@
 interface:
   display_name: "Tool Bridge"
-  short_description: "Use gateway tools, remote projects and agent reviews"
-  default_prompt: "Use $tool-bridge to find my shared project and check which files I can review."
+  short_description: "Use bound resources and tools in your current agent window"
+  default_prompt: "Use $tool-bridge to check the bound plan against our remote project in this window."

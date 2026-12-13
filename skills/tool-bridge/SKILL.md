@@ -1,30 +1,33 @@
 ---
 name: tool-bridge
-description: Use Tool Bridge to discover gateway resources, call tools, read Context and Store files, pair devices, work on remote projects, or delegate and review tasks with Codex or Pi. Also use for requested gateway administration and troubleshooting through the tb CLI. Excludes unrelated local tasks and development of Tool Bridge itself.
+description: Use Tool Bridge resources from an existing agent window, including Codex or Pi launched by Herdr. Read bound projects, Context and Skills, discover or call tools, access Store files, pair devices, handle review tasks or administer a gateway through tb. Excludes unrelated local tasks and development of Tool Bridge itself.
 ---
 
 # Tool Bridge
 
-Prefer `tb` and the current gateway's descriptions over remembered paths. Use a saved login or secret-injected `TB_BASE_URL` and `TB_SK`. For authenticated operations, check `tb whoami --json` once per unchanged target, profile and identity. Stop on `authenticated: false` even on exit 0. Check `status` and keep the target consistent. Device pairing and instance setup can start without a personal login.
+Stay in the current window. Herdr or the user's usual launcher manages agents. A request to use resources here does not imply opening another agent, registering a receiver or creating a task.
 
-Already inside a bound project or review? Use its remote tools with relative paths. Never switch to local files or a different project to work around an error.
+- **Bound resources.** For workspace reads, call the configured `tb_workspace` server’s `resources` tool first. Recheck after bindings change. Use `get` for an exact URI or the workspace's `ls`, `read` and `grep` for live remote files. Local tools still see local files.
+- **Verified review.** Stay with the claiming window's review tools. Never substitute live workspace data or a local copy for a reviewed revision.
+- **Gateway CLI.** Use a saved login or secret-injected `TB_BASE_URL` and `TB_SK`. Before authenticated gateway calls through the CLI check `tb whoami --json` once per unchanged target, profile and identity. Check `status` and stop on `authenticated: false` even on exit 0. Local inspection, device pairing and instance setup need no such probe.
 
 ## Start with the task
 
 | Need | Entry point | Read only when needed |
 |---|---|---|
+| Use or bind resources in this directory | `tb_workspace` or `tb workspace show --json` | [Current window and Herdr](references/workspace.md) |
 | Call a known tool | Reuse its verified contract and call directly | No reference required |
 | Find a tool to use | `tb search '<keywords>' --schemas --json` | [CLI and discovery](references/cli-reference.md) for filters, pagination, or syntax |
 | Explore available capabilities | Compact `tb search '<keywords>' --json` or a shallow `tb tree` | [CLI and discovery](references/cli-reference.md) |
 | Resolve a resource name or URI | `tb discover` | [Names and URIs](references/cli-reference.md#resolve-a-resource) |
-| Pair a device, share a directory, or open a live project | `tb connect`, `tb share`, `tb project` | [Device projects](references/projects.md) |
+| Pair a device, share a directory, or open a dedicated Pi project | `tb connect`, `tb share`, `tb project` | [Device projects](references/projects.md) |
 | Find an agent, watch an inbox, delegate or review a project | `tb agent`, `tb delegate`, `tb task` | [Collaboration and large reviews](references/collaboration.md) |
 | Reach a device, queue work, or inspect an operation | The same `tb call`, with an appropriate delivery policy | [Devices](references/devices.md) |
 | Read/write context, retrieve a file, or use a skillhub | `tb ctx`, `tb store`, or `tb skill` | [Data and files](references/data-and-files.md) |
 | Administer the gateway or expose a device command | The relevant management command family | [Management](references/management.md) |
 | Recover from a failed or surprising call | Inspect the error and attached hints | [Recovery and feedback](references/recovery.md) |
 
-For document contents use the appropriate search tool or the known Context's `tb ctx search`. Resource lookup, project sharing, agent tasks and pagination depend on the installed CLI and gateway. If support is uncertain, check the relevant local `--help` first. Never silently downgrade a verified review to a live project or hand-written reference.
+To search across documents use a content search tool or the known Context's `tb ctx search`. If a feature is uncertain, check the installed CLI’s relevant `--help` and the current gateway contract.
 
 ## Call a tool
 

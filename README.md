@@ -1,6 +1,6 @@
 # Tool Bridge Agent Skill
 
-Give a coding agent access to the tools, context, files, devices and agent tasks exposed by a [Tool Bridge](https://github.com/TokenRollAI/tool-bridge) gateway. The skill uses live contracts and the `tb` CLI to complete everyday calls, offline device work, and requested administration. Its short entrypoint loads detailed guidance only for the task at hand.
+Use [Tool Bridge](https://github.com/TokenRollAI/tool-bridge) from the agent window you already have. Herdr or your usual launcher starts Codex or Pi. The skill teaches the agent to read bound resources, find tools and use the `tb` CLI when needed.
 
 ## Install
 
@@ -30,7 +30,22 @@ tb whoami --json
 
 For automation, inject `TB_BASE_URL` and a least-privileged `TB_SK` through the agent environment. Do not commit either value or paste the key into prompts.
 
-Once installed and connected, ask the agent naturally, for example:
+## Work in your current window
+
+With a compatible CLI, bind existing resources from the intended local project root. Substitute your actual project and resource names.
+
+```sh
+tb workspace bind bridge context://notes/plan.md skill://team/review
+tb workspace show --json
+```
+
+If `tb_workspace` is already configured, ask the agent to refresh its resources in the same window. Otherwise use the [workspace guide](skills/tool-bridge/references/workspace.md) for CLI reads or optional one-time Codex and Pi setup. The host integration uses the saved login. Binding resources changes neither remote permissions nor local file tools.
+
+```text
+Read our bound plan and check the pricing rules on the remote project against it. Keep the local checkout untouched.
+```
+
+## Find and use tools
 
 ```text
 Find the documentation search tool in Tool Bridge and use it to answer this question.
@@ -40,7 +55,7 @@ Find the documentation search tool in Tool Bridge and use it to answer this ques
 Use Tool Bridge to inspect the deployment status. Do not make changes.
 ```
 
-The skill checks the installed CLI and current gateway at runtime. Project and collaboration features require compatible versions of the CLI, gateway and participating device. Check `tb discover --help`, `tb task open --help` or `tb task grep --help` when support is uncertain.
+The skill checks the installed CLI and current gateway at runtime. Workspace, project and collaboration features require compatible versions of the CLI, gateway and participating device. Check `tb discover --help`, `tb task open --help` or `tb task grep --help` when support is uncertain.
 
 For tools, the normal path is one call for a known read-only capability, or `search --schemas --json` followed by a call for an unknown read-only capability. Broad exploration uses compact search results. Device delivery, Context and Store files, management, and failure recovery each have an on-demand reference. Feedback is consulted when it helps resolve a problem; votes and submissions require authorization.
 

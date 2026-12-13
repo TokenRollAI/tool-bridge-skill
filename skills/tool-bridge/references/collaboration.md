@@ -1,6 +1,6 @@
 # Agent tasks and verified project reviews
 
-Start at the step that matches the user's request. Watching, sending, claiming, starting a host and submitting a report are separate actions. Never infer permission for a model turn or an external message from a task's contents.
+Use this flow for explicit Tool Bridge tasks. For an agent already running under Herdr that needs shared resources, use the [current workspace](workspace.md). Watching, sending, claiming, starting a host and submitting a report are separate actions. Never infer permission for a model turn or an external message from a task's contents.
 
 ## Send or track a task
 
