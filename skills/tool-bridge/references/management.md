@@ -64,6 +64,8 @@ Endpoint/bucket/region are immutable backend identity. `storage update` rotates 
 
 ## Integrations and credentials
 
+When the user needs a name for an HTTP tool, `tb assistant name list_calendars get_free_busy --json` previews a local suggestion without registering anything. Use `--deepseek <mount>` only with explicit approval to send those operation names to that service and incur possible charges. Check the returned source before attributing a local fallback to a model.
+
 For a built-in integration, inspect `tb integration catalog --search '<keywords>' --json`, selecting its `exportDetails` kind/auth/config contract. Then use `integration add --help`; multi-export providers require an explicit export selection. For an externally registered plugin, `tb plugin get '<id>' --json` exposes registered export descriptions. There is no `tb describe`; do not send a POST call to a guessed `~describe` path or bypass the gateway to inspect an upstream.
 
 Choose `tb ctx mount --provider ... --export ...` for an external Context export, or `tb tool mount --kind tool --provider ... --export ...` for an external tool export. Inspect leaf help for the complete required arguments.
@@ -94,7 +96,7 @@ Creating SKs or completing setup may return a secret once. Arrange protected del
 
 ## Connect a local device
 
-Use a Device SK scoped to the intended registration path. Inspect `tb connect --help` and expose only the requested commands/directories. Prefer a reviewed structured command profile with `--no-shell`; do not broaden to `--allow '*'` to resolve a failed command.
+For device codes or project-only access use [Device projects](projects.md). For general filesystem, shell or structured command access, use a separate device ID and a dedicated Device SK scoped to the intended registration path. Inspect `tb connect --help` and expose only the requested commands/directories. Prefer a reviewed structured command profile with `--no-shell`; do not broaden to `--allow '*'` to resolve a failed command.
 
 Persistent `tb daemon` currently requires Linux, a normal user, and systemd user services; it is not a macOS or root service. Only create it when persistent exposure is requested:
 

@@ -1,6 +1,6 @@
 # Device calls and offline delivery
 
-Read before choosing delivery for a device or handling a returned operation. To install or expose a local device, use [Management](management.md).
+Read before choosing delivery for a device or handling a returned operation. For pairing, project shares or live work in Pi, use [Device projects](projects.md). For general device commands and services, see [Management](management.md).
 
 ## Select delivery from the live contract
 
