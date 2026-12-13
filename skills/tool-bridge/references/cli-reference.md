@@ -13,7 +13,7 @@ tb login --base-url https://gateway.example.com
 tb whoami --json
 ```
 
-For login automation, inject `TB_SK` through the environment; `login` has no secret-stdin option. The user can also log in from their own terminal, but its interactive SK prompt currently echoes input, so do not capture that interaction in an agent transcript. Do not ask for keys in chat. Verify `authenticated` once, then reuse the target until target/profile/identity changes: `whoami` can exit successfully with `authenticated: false`, and authentication does not prove permission for a particular tool. Do not dump profiles or the environment to diagnose it.
+For login automation, inject `TB_SK` through the environment; `login` has no secret-stdin option. For interactive login use a trusted terminal. Avoid capturing the credential prompt or its input in agent transcripts. Do not ask for keys in chat. Verify `authenticated` once, then reuse the target until target/profile/identity changes: `whoami` can exit successfully with `authenticated: false`, and authentication does not prove permission for a particular tool. Do not dump profiles or the environment to diagnose it.
 
 `tb use '<profile>'` selects a saved profile; environment variables still take precedence. There is no general `--profile` flag on calls (`login --profile` names a saved profile).
 
@@ -24,6 +24,20 @@ npm install -g @tool-bridge/cli
 ```
 
 Use installed `--help` to resolve a version mismatch; do not silently upgrade as a troubleshooting step.
+
+## Resolve a resource
+
+Use `tb discover` for named resources visible on this gateway. It reads registration metadata without opening the project, calling the tool or verifying an entry exists. Use `tb search --schemas` for a callable capability.
+
+| Input | What to resolve |
+|---|---|
+| `tool://calendar/list_calendars` | Inspect `tb help tool://calendar/list_calendars --json`. Use the resulting `cmds[].path` for `tb call`. |
+| `context://bridge/src/Price.ts` | Locate the owning Context. Preserve file name case and check the entry through its actual reader. |
+| `skill://team/review` | Resolve the hub, then read the bundle through [Skillhub](data-and-files.md#skillhub). |
+| `device://mac/projects/bridge` | Select an exact [device project](projects.md). For a short name, use `tb discover bridge --project --exact --json`. |
+| `agent://reviewer` | Sharing needs the recipient's public `keyId`. Delegation needs a registered agent. Confirm via `tb agent ls --name reviewer --json`. |
+
+Auto-select by name only on an exact `found`, `partial: false`, single matching item. For a device project require an online match. With `ambiguous` or `partial`, use an independently known node path (`--path`) or resolve the choice with the user. An alias is local to the current gateway and identity. A selector identifies which command, file or skill to check next. Keep `store://` object IDs in Store and `session://` window addresses in [collaboration](collaboration.md).
 
 ## Search for capabilities
 

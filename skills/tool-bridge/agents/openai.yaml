@@ -1,4 +1,4 @@
 interface:
   display_name: "Tool Bridge"
-  short_description: "Use gateway tools, context, files, and offline devices"
-  default_prompt: "Use $tool-bridge to complete my task through the configured gateway, discovering only the capabilities and guidance needed."
+  short_description: "Use gateway tools, remote projects and agent reviews"
+  default_prompt: "Use $tool-bridge to find my shared project and check which files I can review."
