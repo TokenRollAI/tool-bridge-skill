@@ -36,7 +36,15 @@ tb device inspect '<code>' --json
 tb device approve '<code>'
 ```
 
-If the receipt is lost, inspect the same request. Do not create another registration on an uncertain outcome. Check for `connected mac -> device/mac` on the device. Initial pairing exposes no files or shell. For Tailscale, `tb project doctor --json` compares local status and DNS with the gateway address. Verify actual connectivity separately.
+If the receipt is lost, inspect the same request. Do not create another registration on an uncertain outcome. Check for `connected mac -> device/mac` on the device. Default pairing exposes no files or shell. For Tailscale, `tb project doctor --json` compares local status and DNS with the gateway address. Verify actual connectivity separately.
+
+## Approve device commands or files
+
+Only request capabilities the user explicitly authorized. Check `tb connect --help` for support on the installed version. With a compatible gateway and CLI, add `--fs /srv/app --fs-readonly` for a read-only directory, or `--allow <command-name>` for a program whose arguments the caller controls. File mounts never restrict shell commands. Avoid sharing the Tool Bridge config directory or filesystem root.
+
+A wildcard shell on a root process gives callers with read and call access full machine control. Never infer that permission from a request to pair or share a project. Verify the device-reported user, every command, all directory paths, write access, lifetime and who can call those nodes. For authorized noninteractive approval, use `--yes --request-id <id>` with the exact ID from the inspected request. Never approve an unexpected or changed grant.
+
+To restore access, repeat the original permission options without `--pair` or `--ttl`. Without permission options the device connects with no shares. Project sharing requires a separate ordinary pairing. Only a non-root Linux user can install the built-in daemon.
 
 ## Share one directory
 
