@@ -1,6 +1,6 @@
 # Tool Bridge Agent Skill
 
-Use [Tool Bridge](https://github.com/TokenRollAI/tool-bridge) from the agent window you already have. Herdr or your usual launcher starts Codex or Pi. The skill teaches the agent to read bound resources, find tools and use the `tb` CLI when needed.
+Use [Tool Bridge](https://github.com/TokenRollAI/tool-bridge) from the agent window you already have. Read bound Context and projects, call approved tools, check work in progress and hand off versioned material.
 
 ## Install
 
@@ -17,6 +17,8 @@ npx skills use TokenRollAI/tool-bridge-skill@tool-bridge
 ```
 
 The installer supports Codex, Claude Code, Cursor, OpenCode, and other compatible agents. Select the `tool-bridge` skill if prompted.
+
+For a user-wide installation or refresh, use `npx skills add TokenRollAI/tool-bridge-skill -g --skill tool-bridge`. Verify the global scope and linked agents with `npx skills list -g`. This updates agent instructions. Install the CLI separately and configure host features only where wanted.
 
 ## Connect a gateway
 
@@ -39,10 +41,25 @@ tb workspace bind bridge context://notes/plan.md skill://team/review
 tb workspace show --json
 ```
 
-If `tb_workspace` is already configured, ask the agent to refresh its resources in the same window. Otherwise use the [workspace guide](skills/tool-bridge/references/workspace.md) for CLI reads or optional one-time Codex and Pi setup. The host integration uses the saved login. Binding resources changes neither remote permissions nor local file tools.
+If `tb_workspace` is already configured, ask the agent to refresh its resources in the same window. The [workspace guide](skills/tool-bridge/references/workspace.md) covers CLI reads, manifests, local bindings and approved tool calls. The host integration uses the saved login. Binding resources changes neither remote permissions nor local file tools.
 
 ```text
 Read our bound plan and check the pricing rules on the remote project against it. Keep the local checkout untouched.
+```
+
+## Host integration and progress
+
+With a compatible CLI, preview a startup hint for just one trusted repository. This example creates no files, records no activity and starts no agent.
+
+```sh
+tb harness ls --scope project
+tb harness install claude --scope project --announce-only --dry-run --json
+```
+
+The [host guide](skills/tool-bridge/references/harness.md) covers Codex, Claude Code, Pi and agy. Enable only the features you need. For progress and follow-up, the [manager guide](skills/tool-bridge/references/progress.md) explains local activity, account tasks and repository evidence.
+
+```text
+Which windows need my input, and which have simply gone quiet? Check only this project's local metadata. Don't reassign anything.
 ```
 
 ## Find and use tools
