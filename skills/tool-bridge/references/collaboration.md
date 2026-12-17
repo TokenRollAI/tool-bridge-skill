@@ -13,8 +13,20 @@ tb task get '<task-id>' --json
 ```
 
 - For verified work, prefer the exact device URI when known. A unique project name also works. The device must be online. Sender and recipient each need `read,call` on the project path and their own [directory grant](projects.md#share-one-directory). Delegation transfers no access.
-- For a plain instruction omit `--project`. For material the recipient must verify manually, use `--reference <uri>` together with `--revision <value>` instead of `--project`. Keep credentials and sensitive files out of tasks and reports.
-- Save the task ID and `requestId`. If the receipt is lost, check sent tasks by request ID. Recovery uses the original login, exact target, instruction, project URI or reference pair and `--request-id <original-uuid>`. Do not generate a new ID to recover the same request. A sender can cancel a pending task with `tb task cancel <id>`.
+- For a plain instruction omit `--project`. A manually described `--reference <uri>` requires `--revision <value>` and excludes both `--project` and `--inputs`. Keep credentials and sensitive files out of tasks and reports.
+- Save the task ID and `requestId`. If the receipt is lost, check sent tasks by request ID. Recovery uses the original login, exact target, instruction, project or reference choice, identical ordered inputs and `--request-id <original-uuid>`. Do not generate a new ID to recover the same request. A sender can cancel a pending task with `tb task cancel <id>`.
+
+## Hand off versioned material
+
+For an authorized handoff, use [versioned Context references](data-and-files.md#update-a-bound-context-entry). Pass one reference or an ordered array of 1–8 to `tb delegate` via `--inputs <file>` or `--inputs -` on stdin. Inputs can accompany `--project`. Each URI and source must be unique within the group. Share only intended metadata. Each participant needs their own binding and access to open the same version.
+
+The recipient verifies each original reference with `tb workspace open - --json`. If it fails, disclose which evidence is unavailable. Do not substitute the latest text. The claiming session can attach references to its report with `tb task complete <id> --report-file <file> --artifacts -`. Only completion supports artifacts. Verify the receipt and evidence separately.
+
+## Track an outcome
+
+Use `tb work ls --json` for the sender's private goals, unavailable items and current revision. After the user requests a change, group sent tasks with `tb work track 'Release check' <task-id> --if-revision <n>`. Add `--follow-at <iso-time>` only when requested. Read the task report and verify its evidence before recording a user decision with `tb work review <task-id> accepted --if-revision <n>`.
+
+Use `changes` for a completed report needing work, `checked` for another terminal state and `open` to clear a decision. Use the current revision even when zero. Refresh before each mutation and on conflicts. Untracking does not cancel tasks. Do not erase inaccessible references to make a report look complete. See [progress checks](progress.md) for combining sources.
 
 ## Watch or claim
 

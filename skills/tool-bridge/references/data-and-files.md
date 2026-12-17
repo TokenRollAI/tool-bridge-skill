@@ -65,6 +65,16 @@ tb ctx upload '<namespace>' '<entry>' --file '<local-file>' --json
 
 Existing entries fail with `conflict` unless replacement was explicitly requested and `--force` is supplied. The standard Node S3-backed Context currently does not advertise direct upload. If unavailable, use `put` only for actual text/JSON. A standalone binary artifact can use Store when that satisfies the user's goal; if a named binary Context entry is required, explain the missing capability rather than changing the destination or encoding silently.
 
+## Update a bound Context entry
+
+For gateway-hosted knowledge, keep the body in TB and bind its exact URI in each workspace. A local file, manifest or session hint cannot establish the current content. If access fails, report the gap. Do not create a local mirror, silently use stale text or upload private observations.
+
+1. Resolve the exact [workspace binding](workspace.md) and verify the intended gateway, identity and path. For a current read, use `get`. For a version-sensitive read, use `tb workspace material context://notes/plan.md --json` on a bound storage entry. The result identifies the URI, physical path, source and version. Pass that reference on stdin to `tb workspace open - --json`. With MCP `--materials`, use `material` and `open` when available.
+2. The workspace server is read-only. Only an independently authorized writer may update the namespace. Inspect its live write contract, recheck the binding and source, and preserve unrelated content. Use the reference's physical path and the exact selector. For example, if the binding maps to `team/notes`, supply the approved replacement on stdin to `tb ctx put team/notes plan.md --content-type text/markdown --if-version '<observed-version>' --json`. Keep private bodies out of argv and diagnostic output.
+3. Read back the new version and verify the intended result. On a stale reference, changed source or conflicting edit, stop and reconcile. After a lost write receipt, check the actual stored content before any retry.
+
+`tb workspace links ls --json` lists private associations for this login without fetching bodies. Proposing, confirming or removing a link is a separate mutation. Check both references and the current revision first. Removing the link preserves both entries. A link grants no read permission.
+
 ## Skillhub
 
 ```sh

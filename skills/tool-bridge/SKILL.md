@@ -1,13 +1,13 @@
 ---
 name: tool-bridge
-description: Use Tool Bridge resources from an existing agent window, including Codex or Pi launched by Herdr. Read bound projects, Context and Skills, discover or call tools, access Store files, pair devices, handle review tasks or administer a gateway through tb. Excludes unrelated local tasks and development of Tool Bridge itself.
+description: Use Tool Bridge (tb) to access workspace tools, Context, Skills, devices and Store files, or manage a gateway. Use for .tbconfig, TB hooks in Codex, Claude Code, Pi or agy, coding progress, agent handoffs and verified reviews. Excludes unrelated local work and development of Tool Bridge itself.
 ---
 
 # Tool Bridge
 
 Stay in the current window. Herdr or the user's usual launcher manages agents. A request to use resources here does not imply opening another agent, registering a receiver or creating a task.
 
-- **Bound resources.** For workspace reads, call the configured `tb_workspace` server’s `resources` tool first. Recheck after bindings change. Use `get` for an exact URI or the workspace's `ls`, `read` and `grep` for live remote files. Local tools still see local files.
+- **Bound resources.** Start with `tb_workspace.resources` or `tb workspace show --json`. Refresh after changes. A SessionStart hint describes a manifest. Verify the actual bindings before reading. Use `get` for an exact URI, or workspace `ls`, `read` and `grep` for remote files.
 - **Verified review.** Stay with the claiming window's review tools. Never substitute live workspace data or a local copy for a reviewed revision.
 - **Gateway CLI.** Use a saved login or secret-injected `TB_BASE_URL` and `TB_SK`. Before authenticated gateway calls through the CLI check `tb whoami --json` once per unchanged target, profile and identity. Check `status` and stop on `authenticated: false` even on exit 0. Local inspection, device pairing and instance setup need no such probe.
 
@@ -16,7 +16,10 @@ Stay in the current window. Herdr or the user's usual launcher manages agents. A
 | Need | Entry point | Read only when needed |
 |---|---|---|
 | Use or bind resources in this directory | `tb_workspace` or `tb workspace show --json` | [Current window and Herdr](references/workspace.md) |
-| Call a known tool | Reuse its verified contract and call directly | No reference required |
+| Call a tool within a workspace | Check its bound URI and approved source | [Workspace calls](references/workspace.md#call-an-approved-tool) |
+| Configure or diagnose host integration, startup hints or activity collection | `tb harness ls` and `doctor` for the requested scope | [Host setup](references/harness.md) |
+| Review progress, waiting sessions, stale work, PRs or tracked goals | `tb workspace facts` or `brief` for the requested sources | [Managing work](references/progress.md) |
+| Call a known gateway tool | Reuse its verified contract and call directly | No reference required |
 | Find a tool to use | `tb search '<keywords>' --schemas --json` | [CLI and discovery](references/cli-reference.md) for filters, pagination, or syntax |
 | Explore available capabilities | Compact `tb search '<keywords>' --json` or a shallow `tb tree` | [CLI and discovery](references/cli-reference.md) |
 | Resolve a resource name or URI | `tb discover` | [Names and URIs](references/cli-reference.md#resolve-a-resource) |
@@ -29,7 +32,9 @@ Stay in the current window. Herdr or the user's usual launcher manages agents. A
 
 To search across documents use a content search tool or the known Context's `tb ctx search`. If a feature is uncertain, check the installed CLI’s relevant `--help` and the current gateway contract.
 
-## Call a tool
+## Call a gateway tool
+
+Use this path for an authorized gateway operation. For workspace-only tasks use an [approved workspace call](references/workspace.md#call-an-approved-tool). Never switch paths to bypass a failed permission, source or revision check.
 
 1. **Reuse or discover the contract.** If the full command path, input schema, `effect: read`, and `confirm: false` are already verified in the current runtime, go straight to the call. Otherwise, search with a few capability keywords:
 
@@ -53,7 +58,7 @@ To search across documents use a content search tool or the known Context's `tb 
    ```
 
    For long, nested, or sensitive payloads, use a protected file or stdin with `--args-file`; never put credentials in argv. `tb call --help` explains local CLI syntax; `tb help '<path>' --json` reads the gateway's live contract. They serve different purposes.
-3. **Check the actual outcome.** Exit status alone does not prove the task succeeded. A queued operation is accepted work, a `store://` URI is a file identity, and saved configuration may still await application. Follow the relevant reference only when the result needs it.
+3. **Check the actual outcome.** An upstream provider can return a denial as text even on CLI success. Inspect the expected result, process exit code and truncation flags where applicable. Distinguish an empty list from an unavailable source, and a queued operation from completed work.
 
 Re-discover after switching target/identity or when the gateway rejects the cached path/schema. Keep normal reads free of routine feedback lookups and unrelated diagnostics.
 
